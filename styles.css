@@ -1,0 +1,143 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    position: relative;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: right;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+.fas {
+    color: #5d0722 !important;
+}
+
+.sidebar {
+    background-color: #5d0722;
+    color: white;
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    padding: 40px 20px 20px 20px;
+    z-index: 2;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-image {
+    position: fixed;
+    left: 220px;
+    /* Ajusta según el ancho de tu sidebar */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    /* Entre el sidebar (2) y el contenido (4) */
+    width: 345px;
+    /* Ajusta según necesites */
+    height: auto;
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    position: relative;
+    z-index: 4;
+    background-color: white;
+    min-height: 100vh;
+}
+.sidebar h2 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar li {
+    margin-bottom: 15px;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+}
+
+.card {
+    margin: 200px 10px 20px 50px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.card-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #5d0722;
+    margin-bottom: 15px;
+}
+.list-group-item {
+    border-left: none;
+    border-right: none;
+}
+.btn-section {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+}
+.btn-section h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+.btn-register {
+    background-color: #d9232d;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 3px;
+    font-size: 0.9rem;
+}
+.status-active {
+    color: green;
+}
+.status-overdue {
+    color: red;
+}
+.header-container {
+    display: flex;
+    align-items: center;
+    color: #5d0722;
+    margin: 0px 200px 0px 200px;
+    position: relative;
+    /* Contenedor posicionado relativo */
+    padding: 20px 100px 20px 100px;
+    /*top right botton left*/
+    border-radius: 15px;
+    /*redondeo en los bordes*/
+    background-color: rgba(253, 49, 34, 0.3);
+    /*fondo del contenedor*/
+}
+
+.header-image {
+    width: 300px;
+    /* Ajusta el tamaño de la imagen */
+    height: auto;
+    margin-right: 80px;
+    /* Superposición dentro del recuadro */
+    position: absolute;
+    /* Imagen posicionada dentro del recuadro */
+    top: 60px;
+    /* Ajuste vertical */
+    left: 50px;
+    /* Ajuste horizontal para superponerla */
+    /* box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); Agrega sombra */
+}
+
+ul li{
+    padding: 20px;
+}
+ul :hover{
+    color: #ffb606;
+}

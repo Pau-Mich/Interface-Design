@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plataforma de Gestión</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para añadir íconos a la interfaz -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Imagen que se superpone al sidebar -->
+    <img src="images/blanco.png" alt="Imagen decorativa" class="sidebar-image">
+
+    <div class="sidebar">
+        <img src="images/logo.png" alt="logo_facultad" class="slider-image">
+        <ul>
+            <li><i class="fa-solid fa-house"></i> <a href="#">Principal</a></li>
+            <li><i class="fa-solid fa-users"></i> <a href="#">Gestión usuarios</a></li>
+            <li><i class="fa-solid fa-file-lines"></i> <a href="#">Reportes</a></li>
+            <li><i class="fa-solid fa-calendar-days"></i> <a href="reservaciones.html">Reservaciones</a></li>
+            <li><i class="fa-solid fa-computer-mouse"></i> <a href="#">Préstamos</a></li>
+            <li><i class="fa-solid fa-arrow-right-from-bracket"></i> <a href="#">Salida</a></li>
+
+
+        </ul>
+    </div>
+    <div class="header">
+        <i class="fas fa-user-circle fa-2x text-dark"></i>
+    </div>
+    <div class="main-content">
+        <div class="header-container">
+            <h1>¡Bienvenido a tu plataforma de gestión!</h1>
+        </div>
+        <img src="images/card_human.png" alt="imagen_decorativa" class="header-image">
+
+        <!-- Resto de tu contenido... -->
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Préstamos actuales</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Dispositivo</th>
+                            <th>Estatus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Margarita Labastida</td>
+                            <td>Proyector 01</td>
+                            <td class="status-overdue">Atrasado</td>
+                        </tr>
+                        <tr>
+                            <td>Virginia Sánchez</td>
+                            <td>Proyector 02</td>
+                            <td class="status-active">Activo</td>
+                        </tr>
+                        <tr>
+                            <td>Martón Luna</td>
+                            <td>Conector 04</td>
+                            <td class="status-active">Activo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex gap-3 mb-4">
+            <div class="btn-section flex-grow-1">
+                <h3>¿Hay un invitado?</h3>
+                <button class="btn-register">Registrar</button>
+            </div>
+            <div class="btn-section flex-grow-1">
+                <h3>Uso de sala por alumno</h3>
+                <button class="btn-register">Registrar</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Salas en clase</h2>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>A.</strong> Modelado de Base de datos<br>Patricia Trejo Sánchez
+                    </li>
+                    <li class="list-group-item"><strong>B.</strong> Fundamentos de programación<br>Margarita Labastida
+                    </li>
+                    <li class="list-group-item"><strong>C.</strong> El usuario Joana Huerta Ramírez ha ingresado</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
