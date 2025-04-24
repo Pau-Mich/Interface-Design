@@ -52,6 +52,11 @@
             z-index: 90;
             box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
             transition: transform 0.3s ease;
+            /* transform: translateX(-100%); */
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
         }
 
         .sidebar ul {
@@ -106,7 +111,7 @@
             color: var(--sidebar-color);
             margin: 10px 50px 30px 50px;
             position: relative;
-            padding: 10px 50px 30px 180px    ;
+            padding: 10px 50px 30px 180px;
             border-radius: 15px;
             background-color: rgba(253, 49, 34, 0.3);
         }
@@ -298,7 +303,7 @@
             <h1>¡Bienvenido a tu plataforma de gestión!</h1>
             <img src="images/card_human.png" alt="imagen_decorativa" class="header-image">
         </div>
-<br><br><br>
+        <br><br><br>
         <!-- Current Loans -->
         <div class="card">
             <div class="card-body">
@@ -366,18 +371,18 @@
 
     <!-- Custom JS for responsive behavior -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', () => {
             const menuToggle = document.getElementById('menuToggle');
             const sidebar = document.getElementById('sidebar');
 
-            menuToggle.addEventListener('click', function () {
+            menuToggle.addEventListener('click', () => {
                 sidebar.classList.toggle('active');
-                menuToggle.innerHTML = sidebar.classList.contains('active') ?
-                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                menuToggle.innerHTML = sidebar.classList.contains('active')
+                    ? '<i class="fas fa-times"></i>'
+                    : '<i class="fas fa-bars"></i>';
             });
 
-            // Close sidebar when clicking outside on mobile
-            document.addEventListener('click', function (e) {
+            document.addEventListener('click', (e) => {
                 if (window.innerWidth <= 768 &&
                     !sidebar.contains(e.target) &&
                     e.target !== menuToggle) {
