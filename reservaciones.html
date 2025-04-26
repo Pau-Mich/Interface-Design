@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservaciones</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --sidebar-color: #5d0722;
+            --accent-color: #d9232d;
+            --hover-color: #ffb606;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: right;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 100;
+            width: 100%;
+            background-color: #5d0722;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .fas {
+            color: white !important;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background-color: var(--sidebar-color);
+            color: white;
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            padding: 80px 20px 20px;
+            z-index: 90;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            /* transform: translateX(-100%); */
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar li:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar li:hover a {
+            color: var(--hover-color);
+        }
+
+        .sidebar i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 80px 20px 20px;
+            position: relative;
+            z-index: 80;
+            background-color: white;
+            min-height: 100vh;
+            transition: margin 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            color: var(--sidebar-color);
+            margin: 10px 50px 30px 50px;
+            position: relative;
+            padding: 10px 50px 30px 180px;
+            border-radius: 15px;
+            background-color: rgba(253, 49, 34, 0.3);
+        }
+
+        .header-image {
+            width: 200px;
+            height: auto;
+            position: absolute;
+            top: 20px;
+            left: 5px;
+            margin: 5px 10px 30px 2px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 110;
+            background: var(--sidebar-color);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .horario {
+            background-color: #F4F4F4;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .sidebar-image {
+                display: none;
+            }
+
+            .header-image {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 20px auto;
+                display: block;
+            }
+
+            .header-container {
+                text-align: center;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --sidebar-width: 220px;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .header {
+                padding-left: 70px;
+            }
+
+            .card {
+                margin: 20px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-container h1 {
+                font-size: 1.5rem;
+            }
+
+            .btn-section {
+                padding: 10px;
+            }
+
+            .d-flex.gap-3 {
+                flex-direction: column;
+                gap: 10px !important;
+            }
+        }
+
+        .hora {
+            background-color: #343a40;
+            color: white;
+        }
+
+        /* Oscuro */
+        .lunes {
+            background-color: #ac5b5b;
+        }
+
+        /* Rojo claro */
+        .martes {
+            background-color: #6bcf1e;
+        }
+
+        /* Naranja claro */
+        .miercoles {
+            background-color: #114882;
+        }
+
+        /* Amarillo */
+        .jueves {
+            background-color: #7fc57f;
+        }
+
+        /* Verde claro */
+        .viernes {
+            background-color: #445615;
+        }
+
+
+        /* Rosa claro */
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Header -->
+    <div class="header">
+        <i class="fas fa-user-circle fa-2x text-dark"></i>
+    </div>
+
+
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <!-- Sidebar Image Overlay -->
+        <!-- <img src="images/blanco.png" alt="Imagen decorativa" class="sidebar-image"> -->
+        <img src="images/logo.png" alt="logo_facultad" class="slider-image">
+        <ul>
+            <li><i class="fa-solid fa-house"></i> <a href="#">Principal</a></li>
+            <li><i class="fa-solid fa-users"></i> <a href="#">Gestión usuarios</a></li>
+            <li><i class="fa-solid fa-file-lines"></i> <a href="#">Reportes</a></li>
+            <li><i class="fa-solid fa-calendar-days"></i> <a href="reservaciones.html">Reservaciones</a></li>
+            <li><i class="fa-solid fa-computer-mouse"></i> <a href="#">Préstamos</a></li>
+            <li><i class="fa-solid fa-arrow-right-from-bracket"></i> <a href="#">Salida</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <h1>Reservaciones</h1>
+        <div class="horario p-4 bg-light rounded shadow">
+            <h2 class="text-center mb-4">Nueva Reservación</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="no_empleado" class="form-label fw-bold">No. Empleado</label>
+                    <input type="text" name="no_empleado" id="no_empleado" class="form-control"
+                        placeholder="Ingrese su número de empleado">
+                </div>
+
+                <div class="mb-3">
+                    <label for="fecha" class="form-label fw-bold">Fecha</label>
+                    <input type="date" name="fecha" id="fecha" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label for="sala" class="form-label fw-bold">Sala</label>
+                    <select name="sala" id="sala" class="form-select">
+                        <option value="A">Sala A</option>
+                        <option value="B">Sala B</option>
+                        <option value="C">Sala C</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="modalidad" class="form-label fw-bold">Modalidad</label>
+                    <select name="modalidad" id="modalidad" class="form-select">
+                        <option value="presencial">Única vez</option>
+                        <option value="virtual">Semestral</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="horario" class="form-label fw-bold">Horario Disponible</label>
+                    <select name="horario" id="horario" class="form-select">
+                        <option value="7_9">07:00 - 09:00</option>
+                        <option value="9_11">09:00 - 11:00</option>
+                        <option value="11_1">11:00 - 01:00</option>
+                        <option value="2_4">02:00 - 04:00</option>
+                        <option value="4_6">04:00 - 06:00</option>
+                        <option value="6_8">06:00 - 08:00</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-danger w-100">Reservar</button>
+            </form>
+        </div>
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th class="hora">Hora</th>
+                    <th class="lunes">Lunes</th>
+                    <th class="martes">Martes</th>
+                    <th class="miercoles">Miércoles</th>
+                    <th class="jueves">Jueves</th>
+                    <th class="viernes">Viernes</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td>09:00 - 10:00</td>
+                    <td></td>
+                    <td></td>
+                    <td class="table-warning">BD</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>11:30 - 12:30</td>
+                    <td></td>
+                    <td></td>
+                    <td class="table-warning">IA</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>14:00 - 15:40</td>
+                    <td></td>
+                    <td></td>
+                    <td class="table-warning">Redes</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>15:00 - 16:00</td>
+                    <td></td>
+                    <td></td>
+                    <td class="table-warning">HTML</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>12:00 - 13:40</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="table-warning">JavaScript</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- Custom JS for responsive behavior -->
+    <script src="script.js"></script>
+</body>
+
+</html>
